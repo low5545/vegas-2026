@@ -253,6 +253,10 @@ button, input, select { font-family: inherit; }
   background: var(--surface-soft);
   border-bottom: 1px solid var(--border);
 }
+.day-header > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+}
 .day-kicker {
   display: flex;
   align-items: center;
@@ -265,6 +269,8 @@ button, input, select { font-family: inherit; }
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .badge-date { background: var(--ink); color: #fff; }
 .badge-waymo { background: var(--waymo-soft); color: var(--waymo); }
@@ -286,6 +292,8 @@ button, input, select { font-family: inherit; }
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
+  flex: 0 0 auto;
+  max-width: 100%;
 }
 .day-header-btns {
   display: flex;
@@ -293,13 +301,15 @@ button, input, select { font-family: inherit; }
   flex-wrap: wrap;
 }
 .day-weather-pill {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: 12px;
+  line-height: 1.35;
+  max-width: 100%;
 }
 
 .day-body { padding: 20px 22px 22px; }
@@ -408,6 +418,56 @@ button, input, select { font-family: inherit; }
   font-size: 12px;
   font-weight: 600;
   color: var(--pine);
+}
+.slot-trails-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.slot-trails-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.slot-trail-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.slot-trail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.slot-trail-top strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.slot-trail-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+.slot-trail-meta {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.slot-trail-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 8px;
 }
 .slot-actions {
   display: inline-flex;
@@ -771,6 +831,7 @@ button, input, select { font-family: inherit; }
   .key-rules-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map-layout, .budget-layout, .day-meals-grid { grid-template-columns: 1fr; }
   .budget-summary-card { position: static; }
+  .day-header-right { align-items: flex-start; width: 100%; }
 }
 @media (max-width: 680px) {
   .container { padding: 0 16px; }
