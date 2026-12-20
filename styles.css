@@ -417,6 +417,81 @@ button, input, select { font-family: inherit; }
 }
 .slot-pin-btn:hover { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); }
 
+.day-meals-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.day-meals-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 11px;
+  letter-spacing: 0.01em;
+}
+.day-meals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.meal-col {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.meal-col h5 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pine);
+  text-transform: none;
+}
+.meal-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meal-col li {
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+.meal-col li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.meal-pick-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.meal-pick-top strong {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.meal-meta {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.meal-col li p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
 .day-swap-box {
   margin-top: 14px;
   padding: 12px 15px;
@@ -661,7 +736,7 @@ button, input, select { font-family: inherit; }
 
 @media (max-width: 960px) {
   .key-rules-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map-layout, .budget-layout { grid-template-columns: 1fr; }
+  .map-layout, .budget-layout, .day-meals-grid { grid-template-columns: 1fr; }
   .budget-summary-card { position: static; }
 }
 @media (max-width: 680px) {
