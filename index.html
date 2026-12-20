@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trip Dashboard · Private</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#EFE9DE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Trip Guide" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .vault-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: linear-gradient(180deg, #EFE9DE 0%, #F7F5F0 100%);
+    }
+    .vault-card {
+      width: 100%;
+      max-width: 410px;
+      background: #FFFFFF;
+      border: 1px solid #E6DFD4;
+      border-radius: 20px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.08);
+    }
+    .vault-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #1B5E4B;
+      background: #E8F3EF;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .vault-card h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 27px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: #1C1917;
+    }
+    .vault-card p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #57534E;
+    }
+    .vault-input-row {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .vault-input {
+      width: 100%;
+      padding: 13px 44px 13px 14px;
+      font-size: 16px;
+      border: 1.5px solid #D3C8B8;
+      border-radius: 11px;
+      background: #FAF8F4;
+      color: #1C1917;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .vault-input:focus {
+      border-color: #B8472A;
+      background: #FFFFFF;
+    }
+    .vault-eye {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 6px;
+      color: #57534E;
+    }
+    .vault-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #57534E;
+      margin-bottom: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .vault-remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: #1B5E4B;
+    }
+    .vault-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 11px;
+      background: #B8472A;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .vault-btn:hover { background: #93351D; }
+    .vault-btn:disabled { opacity: 0.65; cursor: wait; }
+    .vault-err {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #B8472A;
+      min-height: 18px;
+    }
+    .vault-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #E6DFD4;
+      font-size: 11.5px;
+      color: #78716C;
+      line-height: 1.45;
+    }
+    .vault-lock-fab {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      border: 1px solid #D3C8B8;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: #1C1917;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.12);
+    }
+    .vault-lock-fab:hover { background: #FCEEE9; border-color: #B8472A; color: #B8472A; }
+    @media (max-width: 680px) {
+      .view-tabs {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .view-tabs::-webkit-scrollbar { display: none; }
+      .view-tab { white-space: nowrap; flex-shrink: 0; }
+      .hero-quick-card { min-width: 0 !important; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="lock-screen" class="vault-wrap">
+    <form id="vault-form" class="vault-card" autocomplete="off">
+      <div class="vault-badge">🔒 AES-256 Encrypted · Offline Ready</div>
+      <h1>Private Trip Dashboard</h1>
+      <p>Enter your shared trip passcode to decrypt your itinerary, bookings, maps, and checklist.</p>
+
+      <div class="vault-input-row">
+        <input id="vault-pass" class="vault-input" type="password" placeholder="Enter passcode" autocomplete="current-password" required />
+        <button id="vault-eye" class="vault-eye" type="button" aria-label="Show passcode">👁️</button>
+      </div>
+
+      <label class="vault-remember">
+        <input id="vault-remember" type="checkbox" checked />
+        <span>Remember unlocked on this device</span>
+      </label>
+
+      <button id="vault-submit" class="vault-btn" type="submit">Unlock Dashboard</button>
+      <div id="vault-err" class="vault-err" role="alert"></div>
+
+      <div class="vault-foot">
+        Decrypted locally in your browser via WebCrypto. Nothing sensitive is stored unencrypted on the host. Tip: Tap <strong>Share → Add to Home Screen</strong> for one-tap offline access.
+      </div>
+    </form>
+  </div>
+
+  <div id="app-root" class="hidden"></div>
+  <button id="vault-lock-fab" class="vault-lock-fab hidden" type="button" title="Lock & clear saved passcode on this device">🔒 Lock</button>
+
+  <script>
+  (function () {
+    const STORAGE_KEY = "trip_vault_pass_v1";
+    const lockScreen = document.getElementById("lock-screen");
+    const appRoot = document.getElementById("app-root");
+    const lockFab = document.getElementById("vault-lock-fab");
+    const form = document.getElementById("vault-form");
+    const passInput = document.getElementById("vault-pass");
+    const rememberBox = document.getElementById("vault-remember");
+    const submitBtn = document.getElementById("vault-submit");
+    const errEl = document.getElementById("vault-err");
+    const eyeBtn = document.getElementById("vault-eye");
+
+    eyeBtn.addEventListener("click", () => {
+      const showing = passInput.type === "text";
+      passInput.type = showing ? "password" : "text";
+      eyeBtn.textContent = showing ? "👁️" : "🙈";
+    });
+
+    lockFab.addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      location.reload();
+    });
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    let cachedEnc = null;
+    async function loadEncryptedPayload() {
+      if (cachedEnc) return cachedEnc;
+      const res = await fetch("./payload.enc.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("Failed to load encrypted bundle (" + res.status + ")");
+      cachedEnc = await res.json();
+      return cachedEnc;
+    }
+
+    async function decryptWithPasscode(passcode) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("WebCrypto requires HTTPS or localhost.");
+      }
+      const enc = await loadEncryptedPayload();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(passcode),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      const key = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(enc.salt),
+          iterations: enc.iterations,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(enc.iv) },
+        key,
+        b64ToBytes(enc.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function mountDashboard(payload) {
+      document.title = payload.title || "Trip Dashboard";
+      appRoot.innerHTML = payload.bodyHtml;
+      lockScreen.classList.add("hidden");
+      appRoot.classList.remove("hidden");
+      lockFab.classList.remove("hidden");
+
+      const sData = document.createElement("script");
+      sData.textContent = payload.dataJs;
+      document.body.appendChild(sData);
+
+      const sApp = document.createElement("script");
+      sApp.textContent = payload.appJs;
+      document.body.appendChild(sApp);
+    }
+
+    async function tryUnlock(passcode, saveIfOk) {
+      errEl.textContent = "";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Decrypting…";
+      try {
+        const payload = await decryptWithPasscode(passcode);
+        if (saveIfOk) {
+          try { localStorage.setItem(STORAGE_KEY, passcode); } catch {}
+        }
+        mountDashboard(payload);
+        return true;
+      } catch (e) {
+        errEl.textContent = "Incorrect passcode — please try again.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Unlock Dashboard";
+        return false;
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = passInput.value;
+      if (!pass) return;
+      await tryUnlock(pass, rememberBox.checked);
+    });
+
+    // Register offline service worker (safe on HTTPS & localhost)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Auto-unlock if previously remembered on this phone
+    (async () => {
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_KEY); } catch {}
+      if (saved) {
+        const ok = await tryUnlock(saved, false);
+        if (!ok) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch {}
+          errEl.textContent = "Passcode changed — please enter the new passcode.";
+        }
+      } else {
+        passInput.focus();
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
