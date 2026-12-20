@@ -1,4 +1,4 @@
-const CACHE_NAME = "trip-vault-v3";
+const CACHE_NAME = "trip-vault-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

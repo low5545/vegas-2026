@@ -287,6 +287,11 @@ button, input, select { font-family: inherit; }
   align-items: flex-end;
   gap: 8px;
 }
+.day-header-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 .day-weather-pill {
   font-size: 12.5px;
   font-weight: 600;
@@ -404,6 +409,11 @@ button, input, select { font-family: inherit; }
   font-weight: 600;
   color: var(--pine);
 }
+.slot-actions {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
 .slot-pin-btn {
   border: 1px solid var(--border-strong);
   background: var(--surface);
@@ -414,8 +424,14 @@ button, input, select { font-family: inherit; }
   color: var(--ink);
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 .slot-pin-btn:hover { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); }
+.slot-gmap-btn { color: var(--waymo); border-color: #C7D9FC; background: var(--waymo-soft); }
+.slot-gmap-btn:hover { background: #DCE8FF; border-color: var(--waymo); color: var(--waymo); }
 
 .day-meals-box {
   margin-top: 16px;
@@ -475,6 +491,23 @@ button, input, select { font-family: inherit; }
 .meal-pick-top strong {
   font-size: 12.5px;
   color: var(--ink);
+}
+.meal-map-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--border-strong);
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+.meal-map-link span {
+  font-size: 10.5px;
+  color: var(--waymo);
+  margin-left: 2px;
+}
+.meal-map-link:hover {
+  color: var(--waymo);
+  border-bottom-color: var(--waymo);
 }
 .meal-meta {
   font-size: 10.5px;
