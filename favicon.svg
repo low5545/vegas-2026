@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8472A"/>
+      <stop offset="100%" stop-color="#E08B3E"/>
+    </linearGradient>
+    <clipPath id="circle">
+      <circle cx="32" cy="32" r="29"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#EFE9DE"/>
+  <g clip-path="url(#circle)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <!-- Festive golden star -->
+    <path d="M22 13 L23.9 18.2 L29.4 18.4 L25 21.8 L26.6 27.1 L22 24 L17.4 27.1 L19 21.8 L14.6 18.4 L20.1 18.2 Z" fill="#FEF6E5"/>
+    <!-- Red Rock & Spring Mountain desert pine peaks -->
+    <path d="M-2 52 L19 29 L35 45 L46 33 L66 52 L66 66 L-2 66 Z" fill="#1B5E4B"/>
+    <path d="M8 66 L36 37 L66 66 Z" fill="#144738"/>
+  </g>
+</svg>

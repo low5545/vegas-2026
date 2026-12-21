@@ -1,10 +1,12 @@
-const CACHE_NAME = "trip-vault-v6";
+const CACHE_NAME = "trip-vault-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css",
   "./payload.enc.json",
   "./manifest.json",
+  "./favicon.svg",
+  "./favicon-32.png",
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png"
